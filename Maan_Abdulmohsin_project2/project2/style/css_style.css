@@ -1,0 +1,118 @@
+/* css/style.css */
+
+/* Base */
+:root{
+  --accent1: #0d6efd; /* bootstrap primary */
+  --accent2: #6610f2; /* purple */
+  --accent-grad: linear-gradient(90deg,var(--accent1),var(--accent2));
+  --card-radius: 12px;
+  --glass-bg: rgba(255,255,255,0.70);
+  --muted: #6c757d;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  font-family: 'Roboto', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--accent-grad);
+  box-shadow: 0 6px 18px rgba(12, 12, 20, 0.08);
+}
+.navbar .navbar-brand { color: #fff; }
+.navbar .nav-link { color: rgba(255,255,255,0.92); }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: #fff; opacity:1; }
+.btn-warning { background: #ffb703; border: none; color: #222; }
+
+/* HERO */
+header[role="banner"], header.text-white {
+  position: relative;
+  min-height: 72vh;
+  display: flex;
+  align-items:center;
+  background-size: cover;
+  background-position: center;
+}
+header .display-3 { font-weight:700; line-height:1.02; }
+header .lead { color: rgba(255,255,255,0.92); }
+
+/* circular profile image */
+header img.rounded-circle {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* Cards section */
+.card {
+  border-radius: var(--card-radius);
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(12,12,30,0.12);
+}
+.card .card-img-top { border-top-left-radius: var(--card-radius); border-top-right-radius: var(--card-radius); }
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(0,0,0,0.04);
+  background: #0f1724; color:#fff;
+}
+footer a { color: rgba(255,255,255,0.85); text-decoration:none; }
+footer p { margin:0; }
+
+/* Utilities */
+.text-muted { color: var(--muted) !important; }
+
+/* Make sure carousel captions readable on all screens */
+.carousel-caption {
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  text-align: left;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991px){
+  header img.rounded-circle { width: 180px; height:180px; margin: 0 auto; display:block; }
+  header .display-3 { font-size: clamp(1.6rem, 5vw, 2.4rem); text-align:center; }
+  header .lead { text-align:center; }
+}
+
+/* Small helpers for accessible focus states */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 3px solid rgba(13,110,253,0.14);
+  outline-offset: 2px;
+}
+
+/* Slick carousel images center */
+.skills-carousel img { display:block; margin: 0 auto; max-height: 100px; }
+
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
